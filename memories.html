@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyinlola Memories</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+body, html{
+  margin:0; padding:0;
+  font-family:'Montserrat',sans-serif;
+  color:#fff;
+  background: linear-gradient(135deg,#ff9cee,#b19cd9,#fcd5ce);
+  scroll-behavior: smooth;
+}
+
+.page{
+  position: relative;
+  min-height: 100vh;
+  padding: 50px 20px;
+  background: url('oyinlola.jpg') no-repeat center center/cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.page::before{
+  content:"";
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(255,182,193,0.4);
+  z-index:1;
+}
+
+.content{
+  position: relative;
+  z-index:2;
+  max-width: 1200px;
+  width: 100%;
+  animation: fadeIn 2s ease-out;
+}
+
+h1{
+  font-family:'Pacifico', cursive;
+  font-size:3.5em;
+  margin-bottom:40px;
+  background: linear-gradient(90deg,#ff6fd8,#8e2de2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 20px;
+}
+
+.gallery-item{
+  width:100%;
+  padding-top:75%; /* 4:3 ratio */
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  background-size: cover;
+  background-position: center;
+}
+
+.gallery-item:hover{
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(255,105,255,0.6);
+}
+
+/* Lightbox overlay */
+.lightbox{
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.8);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.lightbox img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:15px;
+  box-shadow:0 0 25px rgba(255,105,255,0.7);
+}
+
+a.back-btn{
+  display:inline-block;
+  padding:15px 30px;
+  margin-top:40px;
+  background: linear-gradient(90deg,#ff6fd8,#8e2de2);
+  color:#fff;
+  border-radius:25px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+a.back-btn:hover{transform:scale(1.05);}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="content">
+    <h1>Memories</h1>
+    <div class="gallery">
+      <div class="gallery-item" data-src="placeholder1.jpg" style="background-image:url('placeholder1.jpg')"></div>
+      <div class="gallery-item" data-src="placeholder2.jpg" style="background-image:url('placeholder2.jpg')"></div>
+      <div class="gallery-item" data-src="placeholder3.jpg" style="background-image:url('placeholder3.jpg')"></div>
+      <div class="gallery-item" data-src="placeholder4.jpg" style="background-image:url('placeholder4.jpg')"></div>
+      <div class="gallery-item" data-src="placeholder5.jpg" style="background-image:url('placeholder5.jpg')"></div>
+    </div>
+    <a href="index.html" class="back-btn">⬅ Back to Hub</a>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <img src="" alt="Memory">
+</div>
+
+<script>
+const galleryItems = document.querySelectorAll('.gallery-item');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+
+galleryItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const src = item.getAttribute('data-src');
+    lightboxImg.src = src;
+    lightbox.style.display = 'flex';
+  });
+});
+
+lightbox.addEventListener('click', () => {
+  lightbox.style.display = 'none';
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>About Oyinlola</title>  
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">  
+  <style>  
+    body, html {  
+      margin: 0; padding: 0;  
+      font-family: 'Montserrat', sans-serif;  
+      color: #fff;  
+      background: linear-gradient(135deg, #ff9cee, #b19cd9, #fcd5ce);  
+      scroll-behavior: smooth;  
+    }  
+    .page {  
+      position: relative;  
+      min-height: 100vh;  
+      display: flex;  
+      justify-content: center;  
+      align-items: center;  
+      text-align: center;  
+      padding: 50px 20px;  
+      background: url('oyinlola.jpg') no-repeat center center/cover;  
+    }  
+    .page::before {  
+      content:"";  
+      position:absolute;  
+      top:0; left:0;  
+      width:100%; height:100%;  
+      background: rgba(255,182,193,0.4);  
+      z-index:1;  
+    }  
+    .content {  
+      position: relative;  
+      z-index:2;  
+      max-width:900px;  
+      animation: fadeIn 2s ease-out;  
+    }  
+    h1 {  
+      font-family: 'Pacifico', cursive;  
+      font-size: 3.5em;  
+      margin-bottom: 20px;  
+      background: linear-gradient(90deg, #ff6fd8, #8e2de2);  
+      -webkit-background-clip: text;  
+      -webkit-text-fill-color: transparent;  
+    }  
+    p {  
+      font-size: 1.3em;  
+      line-height: 2;  
+      margin-bottom: 30px;  
+    }  
+    .quote {  
+      font-style: italic;  
+      margin: 25px 0;  
+      color: #fffbea;  
+    }  
+    a.back-btn {  
+      display: inline-block;  
+      padding: 15px 30px;  
+      background: linear-gradient(90deg, #ff6fd8, #8e2de2);  
+      color: #fff;  
+      border-radius: 25px;  
+      text-decoration: none;  
+      font-weight: bold;  
+      transition: 0.3s;  
+    }  
+    a.back-btn:hover {  
+      transform: scale(1.05);  
+    }  
+    @keyframes fadeIn {  
+      from {opacity:0; transform: translateY(30px);}  
+      to {opacity:1; transform: translateY(0);}  
+    }  
+  </style>  
+</head>  
+<body>  
+  <div class="page">  
+    <div class="content">  
+      <h1>Happy Birthday, Oyinlola 🎉</h1>  
+      <p>Today we celebrate a truly special soul — Oyinlola. A beautiful heart with grace that speaks louder than words.  
+      She’s the kind of person who brightens any space, even in silence. Her presence carries peace, and her kindness leaves its mark on everyone who crosses paths with her.</p>  
+
+      <p class="quote">“The world feels softer when Oyinlola smiles.”</p>  
+
+      <p>On your day, we wish you laughter that fills the air, love that stays constant, and dreams that unfold beautifully — just like you.  
+      May this year bring more growth, light, and everything good your heart can hold.</p>  
+
+      <a href="index.html" class="back-btn">⬅ Back to Hub</a>  
+    </div>  
+  </div>  
+</body>  
+</html>
